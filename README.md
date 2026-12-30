@@ -1,2 +1,3 @@
 # mado-prompt-lab-cdn
-Mado Prompt Lab
+
+Artifact build otomatis untuk Mado Prompt Lab (Gemini Canvas). Jangan diedit manual: tertimpa di build berikutnya.
