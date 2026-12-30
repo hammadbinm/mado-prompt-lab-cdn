@@ -109,9 +109,9 @@ window.AppPure = (function () {
       + '- "kurang": paling banyak 2 info yang belum disebut dan paling membuat hasil lebih khas. Pilih hanya dari "keunikan", "harga", "cara_pesan". Kosongkan kalau tidak perlu.\n'
       + '- "paham": false hanya kalau bahan sama sekali tidak menggambarkan usaha, produk, atau kebutuhan apa pun. Ide sependek "risoles mayo" tetap true.\n'
       + '\nLANGKAH 2, TULIS PROMPT 6 BAGIAN:\n'
-      + '- peran: AI bertindak sebagai ahli apa, sebutkan keahlian yang cocok dengan produk dan hasilnya.\n'
+      + '- peran: AI bertindak sebagai ahli apa yang cocok dengan produk dan hasilnya, nada bicaranya, dan siapa yang akan membaca atau melihat hasilnya.\n'
       + '- konteks: usaha, pembeli, dan semua fakta dari pengguna, ditulis dari sudut pandang pengguna ("Saya jualan ..."). Angka dan nama disalin persis.\n'
-      + '- tugas: satu pekerjaan yang jelas, diawali kata kerja, dengan jumlah hasil. Minta tiap hasil memakai sudut yang berbeda.\n'
+      + '- tugas: satu pekerjaan yang jelas, diawali kata kerja, dengan jumlah hasil dan tujuannya, yaitu apa yang diharapkan dilakukan pembeli setelah melihatnya. Jangan menjanjikan angka penjualan. Minta tiap hasil memakai sudut yang berbeda.\n'
       + '- format: bentuk, panjang, dan gaya bahasa. Untuk gambar: rasio, sudut kamera, cahaya, latar. Untuk video: durasi, rasio, urutan adegan, gerak kamera.\n'
       + '- contoh: satu contoh pendek hasil yang gayanya bisa ditiru dan mematuhi format serta batasan.\n'
       + '- batasan: hal yang harus dihindari dan khusus untuk ide ini, termasuk kata-kata iklan yang sudah basi.\n'
@@ -260,7 +260,7 @@ window.AppPure = (function () {
 const apiKey = "";
 document.addEventListener('DOMContentLoaded', () => {
 const App = window.App = window.App || {};
-App.version = '0.1.0';
+App.version = '0.1.1';
 const P = window.AppPure;
 
 // === MESIN AI: satu permintaan menghasilkan pemahaman dan prompt sekaligus ===
@@ -346,7 +346,7 @@ const CONTOH = 'risoles mayo buat anak kos';
 const LAMBAT = 8000;
 const IKON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const IKON_PANAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
-const TUJUAN = 'Buka <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>, atau <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>.';
+const TUJUAN = 'Buka <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>, atau <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>. Kurang pas? Minta AI memperbaikinya.';
 const PESAN_IDE = {
   'kosong': 'Tulis idenya dulu, singkat saja.',
   'tidak-jelas': 'Idenya belum jelas. Tulis kamu jualan apa dan untuk siapa.',
