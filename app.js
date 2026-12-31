@@ -143,7 +143,7 @@ window.AppPure = (function () {
     ['diskon', /\b(diskon|potongan harga|cashback|voucher)\b/gi],
     ['gratis', /\bgratis\b/gi],
     ['bonus', /\bbonus(nya)?\b/gi],
-    ['mutu bahan', /\bbahan( baku)?(nya)?( \w+)? (berkualitas|premium|pilihan|terbaik)\b/gi],
+    ['mutu bahan', /\bbahan( baku)?(nya)?( \w+)? (berkualitas|premium|pilihan|terbaik|terjamin)\b|\b(kualitas|mutu) (bahan|produk)(nya)?( \w+)? (terjamin|terbaik|tinggi|premium|terjaga)\b/gi],
     ['testimoni', /\b(testimoni|kata pelanggan|ulasan pelanggan|review pelanggan)\b/gi],
     ['klaim terlaris', /\b(terlaris|paling laris|best ?seller|nomor satu|no\.? ?1)\b/gi],
     ['stok', /\b(stok(nya)? (terbatas|tinggal|menipis|hampir habis|habis|keburu habis)|(sebelum|keburu) (ke)?habis(an)?|tinggal \d+|sisa \d+)\b/gi],
@@ -202,7 +202,7 @@ window.AppPure = (function () {
       + '- Bahasa Indonesia yang jelas dan wajar. Tiap bagian 1 sampai 3 kalimat pendek, paling banyak 40 kata, tanpa judul, tanda bintang, atau emoji.\n'
       + '- Harus khas untuk produk dan pembeli ini: pakai situasi' + (umum ? '' : ', rasa, tekstur,') + ' atau kebiasaan pembeli yang masuk akal. Hindari kalimat yang cocok untuk usaha apa saja.\n'
       + '- Jangan mengarang fakta milik pengguna: harga, promo, diskon, bonus, stok, testimoni, halal, izin BPOM, khasiat, bahan atau mutunya, cara simpan, daya tahan, layanan antar, nama usaha, alamat, atau kontak. Kalau tidak disebut pengguna, jangan ditulis di bagian mana pun, termasuk di contoh.\n'
-      + '- Kalau pengguna tidak menyebut apa yang dijual, tulis "usaha saya" di prompt dan "usahamu" di "tangkap". Jangan menebak bidang usahanya, dan jangan memakai kata yang hanya cocok untuk satu bidang, misalnya "porsi".\n'
+      + '- Kalau pengguna tidak menyebut apa yang dijual, cukup tulis "produk saya" atau "usaha saya" kalau perlu, dan di "tangkap" langsung sebut kebutuhannya, misalnya "Kamu butuh 3 balasan chat untuk pembeli yang menawar harga". Jangan menebak bidang usahanya, dan jangan memakai kata yang hanya cocok untuk satu bidang, misalnya "porsi".\n'
       + (umum ? '' : '- Jangan menambah isian, topping, saus, rasa, atau warna produk yang tidak disebut pengguna' + (adaFoto ? ' dan tidak terlihat di fotonya' : '') + ', termasuk saat menggambarkan foto, poster, atau adegan video. Contoh: risoles mayo jangan diberi keju.\n')
       + '- Jangan memakai tempat kosong seperti [harga] atau [nama usaha]. Prompt harus bisa langsung dipakai.\n'
       + '- "perlu_foto": true kalau hasilnya gambar atau video produk yang sebaiknya memakai foto asli pengguna.\n'
@@ -353,7 +353,7 @@ window.AppPure = (function () {
 const apiKey = "";
 document.addEventListener('DOMContentLoaded', () => {
 const App = window.App = window.App || {};
-App.version = '0.3.1';
+App.version = '0.3.2';
 document.querySelector('.versi').textContent = 'Versi ' + App.version;
 const P = window.AppPure;
 
