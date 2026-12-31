@@ -71,7 +71,7 @@ window.AppPure = (function () {
     ['gratis', /\bgratis\b/gi],
     ['testimoni', /\b(testimoni|kata pelanggan|ulasan pelanggan|review pelanggan)\b/gi],
     ['klaim terlaris', /\b(terlaris|paling laris|best ?seller|nomor satu|no\.? ?1)\b/gi],
-    ['stok', /\b(stok (terbatas|tinggal|menipis|hampir habis)|tinggal \d+|sisa \d+)\b/gi],
+    ['stok', /\b(stok(nya)? (terbatas|tinggal|menipis|hampir habis|habis|keburu habis)|(sebelum|keburu) (ke)?habis(an)?|tinggal \d+|sisa \d+)\b/gi],
     ['khasiat', /\b(ber)?khasiat\b|\b(menyembuhkan|mengobati|menyehatkan|memutihkan|melangsingkan|menurunkan berat badan)\b/gi],
     ['klaim bahan', /\b(tanpa|bebas) (bahan )?pengawet\b|\borganik\b/gi],
     ['garansi', /\b(ber)?garansi\b/gi],
@@ -105,20 +105,20 @@ window.AppPure = (function () {
       + '\nLANGKAH 1, PAHAMI:\n'
       + '- Kenali apa yang dijual, siapa pembelinya, dan hasil apa yang paling membantu: tulisan, gambar, video, atau rencana.\n'
       + '- Kalau pengguna tidak menyebut hasil yang diinginkan, pilih satu yang paling mungkin dan tulis di "tangkap" supaya bisa dibetulkan.\n'
-      + '- "tangkap": paling banyak 2 kalimat pendek dan 25 kata, diawali "Kamu", berisi jenis usaha, pembeli, dan hasil yang akan diminta. Bahasa sehari-hari.\n'
+      + '- "tangkap": paling banyak 2 kalimat pendek dan 25 kata, diawali "Kamu", berisi jenis usaha, pembeli, dan hasil yang akan diminta. Sebut bentuk dan jumlah hasilnya, sama dengan di bagian tugas, misalnya "3 caption Instagram", bukan "tulisan promosi". Bahasa sehari-hari.\n'
       + '- "kurang": paling banyak 2 info yang belum disebut dan paling membuat hasil lebih khas. Pilih hanya dari "keunikan", "harga", "cara_pesan". Kosongkan kalau tidak perlu.\n'
       + '- "paham": false hanya kalau bahan sama sekali tidak menggambarkan usaha, produk, atau kebutuhan apa pun. Ide sependek "risoles mayo" tetap true.\n'
       + '\nLANGKAH 2, TULIS PROMPT 6 BAGIAN:\n'
       + '- peran: AI bertindak sebagai ahli apa yang cocok dengan produk dan hasilnya, nada bicaranya, dan siapa yang akan membaca atau melihat hasilnya.\n'
-      + '- konteks: usaha, pembeli, dan semua fakta dari pengguna, ditulis dari sudut pandang pengguna ("Saya jualan ..."). Angka dan nama disalin persis.\n'
-      + '- tugas: satu pekerjaan yang jelas, diawali kata kerja, dengan jumlah hasil dan tujuannya, yaitu apa yang diharapkan dilakukan pembeli setelah melihatnya. Jangan menjanjikan angka penjualan. Minta tiap hasil memakai sudut yang berbeda.\n'
+      + '- konteks: usaha, pembeli, dan semua fakta dari pengguna, ditulis dari sudut pandang pengguna ("Saya jualan ..."). Angka dan nama disalin persis. Tambahkan kapan atau kenapa pembeli menginginkannya. Jangan menulis info apa yang belum ada.\n'
+      + '- tugas: satu pekerjaan yang jelas, diawali kata kerja, dengan jumlah hasil dan satu tujuan saja, yaitu tindakan pembeli yang paling dekat dengan membeli, misalnya memesan. Jangan menggabungkan dua tujuan dengan "atau". Jangan menjanjikan angka penjualan. Minta tiap hasil memakai sudut yang berbeda.\n'
       + '- format: bentuk, panjang, dan gaya bahasa. Untuk gambar: rasio, sudut kamera, cahaya, latar. Untuk video: durasi, rasio, urutan adegan, gerak kamera.\n'
-      + '- contoh: satu contoh pendek hasil yang gayanya bisa ditiru dan mematuhi format serta batasan.\n'
+      + '- contoh: satu contoh pendek hasil yang gayanya bisa ditiru dan mematuhi format serta batasan. Situasi dan cara memakai atau memakan produknya harus yang lazim di Indonesia. Jangan memakai desakan seperti "sebelum kehabisan".\n'
       + '- batasan: hal yang harus dihindari dan khusus untuk ide ini, termasuk kata-kata iklan yang sudah basi.\n'
       + '\nATURAN:\n'
       + '- Bahasa Indonesia yang jelas dan wajar. Tiap bagian 1 sampai 3 kalimat pendek, paling banyak 40 kata, tanpa judul, tanda bintang, atau emoji.\n'
       + '- Harus khas untuk produk dan pembeli ini: pakai situasi, rasa, tekstur, atau kebiasaan pembeli yang masuk akal. Hindari kalimat yang cocok untuk usaha apa saja.\n'
-      + '- Jangan mengarang fakta milik pengguna: harga, promo, diskon, stok, testimoni, halal, izin BPOM, khasiat, bahan, nama usaha, alamat, atau kontak. Kalau tidak disebut pengguna, jangan ditulis di bagian mana pun, termasuk di contoh.\n'
+      + '- Jangan mengarang fakta milik pengguna: harga, promo, diskon, stok, testimoni, halal, izin BPOM, khasiat, bahan, cara simpan, daya tahan, layanan antar, nama usaha, alamat, atau kontak. Kalau tidak disebut pengguna, jangan ditulis di bagian mana pun, termasuk di contoh.\n'
       + '- Jangan memakai tempat kosong seperti [harga] atau [nama usaha]. Prompt harus bisa langsung dipakai.\n'
       + '- "perlu_foto": true kalau hasilnya gambar atau video produk yang sebaiknya memakai foto asli pengguna.\n'
       + '\nJawab hanya dengan JSON berbentuk:\n'
@@ -260,7 +260,7 @@ window.AppPure = (function () {
 const apiKey = "";
 document.addEventListener('DOMContentLoaded', () => {
 const App = window.App = window.App || {};
-App.version = '0.1.1';
+App.version = '0.1.2';
 const P = window.AppPure;
 
 // === MESIN AI: satu permintaan menghasilkan pemahaman dan prompt sekaligus ===
