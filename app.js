@@ -124,6 +124,8 @@ window.AppPure = (function () {
     ['promo', /\b(promo|flash sale|buy ?1 ?get ?1|beli (1|satu|2|dua) gratis)\b/gi],
     ['diskon', /\b(diskon|potongan harga|cashback|voucher)\b/gi],
     ['gratis', /\bgratis\b/gi],
+    ['bonus', /\bbonus(nya)?\b/gi],
+    ['mutu bahan', /\bbahan( baku)?(nya)?( \w+)? (berkualitas|premium|pilihan|terbaik)\b/gi],
     ['testimoni', /\b(testimoni|kata pelanggan|ulasan pelanggan|review pelanggan)\b/gi],
     ['klaim terlaris', /\b(terlaris|paling laris|best ?seller|nomor satu|no\.? ?1)\b/gi],
     ['stok', /\b(stok(nya)? (terbatas|tinggal|menipis|hampir habis|habis|keburu habis)|(sebelum|keburu) (ke)?habis(an)?|tinggal \d+|sisa \d+)\b/gi],
@@ -174,8 +176,9 @@ window.AppPure = (function () {
       + '\nATURAN:\n'
       + '- Bahasa Indonesia yang jelas dan wajar. Tiap bagian 1 sampai 3 kalimat pendek, paling banyak 40 kata, tanpa judul, tanda bintang, atau emoji.\n'
       + '- Harus khas untuk produk dan pembeli ini: pakai situasi, rasa, tekstur, atau kebiasaan pembeli yang masuk akal. Hindari kalimat yang cocok untuk usaha apa saja.\n'
-      + '- Jangan mengarang fakta milik pengguna: harga, promo, diskon, stok, testimoni, halal, izin BPOM, khasiat, bahan, cara simpan, daya tahan, layanan antar, nama usaha, alamat, atau kontak. Kalau tidak disebut pengguna, jangan ditulis di bagian mana pun, termasuk di contoh.\n'
+      + '- Jangan mengarang fakta milik pengguna: harga, promo, diskon, bonus, stok, testimoni, halal, izin BPOM, khasiat, bahan atau mutunya, cara simpan, daya tahan, layanan antar, nama usaha, alamat, atau kontak. Kalau tidak disebut pengguna, jangan ditulis di bagian mana pun, termasuk di contoh.\n'
       + '- Kalau pengguna tidak menyebut apa yang dijual, tulis "usaha saya". Jangan menebak bahwa ia berjualan makanan atau barang tertentu.\n'
+      + '- Jangan menambah isian, topping, saus, rasa, atau warna produk yang tidak disebut pengguna, termasuk saat menggambarkan foto atau adegan video. Contoh: risoles mayo jangan diberi keju.\n'
       + '- Jangan memakai tempat kosong seperti [harga] atau [nama usaha]. Prompt harus bisa langsung dipakai.\n'
       + '- "perlu_foto": true kalau hasilnya gambar atau video produk yang sebaiknya memakai foto asli pengguna.\n'
       + '\nJawab hanya dengan JSON berbentuk:\n'
@@ -321,7 +324,7 @@ window.AppPure = (function () {
 const apiKey = "";
 document.addEventListener('DOMContentLoaded', () => {
 const App = window.App = window.App || {};
-App.version = '0.2.1';
+App.version = '0.2.2';
 const P = window.AppPure;
 
 // === MESIN AI: satu permintaan menghasilkan pemahaman dan prompt sekaligus ===
